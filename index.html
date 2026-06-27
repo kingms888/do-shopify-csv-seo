@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Shopify 商品 CSV 批量 SEO 优化器 · 标题/描述/标签一键增强</title>
+  <meta name="description" content="免费在线工具：批量优化 Shopify 商品 CSV 的标题、描述和标签，自动嵌入高转化关键词，提升搜索排名。适合 Shopify 卖家、电商运营、Etsy/Amazon 卖家。">
+  <meta name="keywords" content="shopify seo, csv optimizer, bulk product seo, etsy seller tool, amazon listing optimizer, 商品批量优化, SEO 工具">
+  <meta name="author" content="CSV SEO Optimizer">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shopify 商品 CSV 批量 SEO 优化器">
+  <meta property="og:description" content="一键优化商品标题、描述和标签，批量嵌入 SEO 关键词，提升曝光。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csv-seo-optimizer.example.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f6f9fc;
+      color: #1a1a2e;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      padding: 24px 20px 32px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b3c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+    h1 small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      background: #e6f0f5;
+      padding: 4px 12px;
+      border-radius: 40px;
+      color: #1d5a7a;
+    }
+    .subhead {
+      color: #2c4b5a;
+      margin-bottom: 24px;
+      border-left: 4px solid #2b7a62;
+      padding-left: 16px;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 700px) {
+      .tool-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2edf2;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 10px rgba(0,20,30,0.02);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #0f3b4a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 i {
+      font-style: normal;
+      background: #d0e4ed;
+      padding: 0 10px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #1d5a7a;
+    }
+    .upload-area {
+      border: 2px dashed #b8d0db;
+      border-radius: 18px;
+      padding: 28px 12px;
+      text-align: center;
+      background: #fafdff;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .upload-area:hover {
+      background: #f0f7fb;
+    }
+    .upload-area input {
+      display: none;
+    }
+    .upload-icon {
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+    }
+    .upload-label {
+      font-weight: 500;
+      color: #1f5e76;
+    }
+    .sample-csv {
+      margin: 12px 0 6px;
+      font-size: 0.85rem;
+      color: #3b6c81;
+    }
+    .btn {
+      background: #1f6e5c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px rgba(0,40,30,0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      background: #145a48;
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1f6e5c;
+      color: #1f6e5c;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #e2f0ea;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .keyword-badge {
+      background: #e7f0f5;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin: 4px 4px 0 0;
+    }
+    .stats {
+      background: #f2f8fc;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin: 16px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .stat-item {
+      font-size: 0.9rem;
+    }
+    .stat-item strong {
+      font-size: 1.2rem;
+      color: #0b3b44;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 12px 0;
+    }
+    th {
+      text-align: left;
+      background: #eaf2f7;
+      padding: 10px 8px;
+      font-weight: 600;
+      color: #0d3a47;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #dde9f0;
+      vertical-align: top;
+    }
+    .preview-scroll {
+      max-height: 340px;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid #dce8ef;
+    }
+    .tag {
+      background: #d4e3ed;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .ad-placeholder {
+      background: #f4f7fa;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 20px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #dce6ed;
+    }
+    .ad-placeholder span {
+      color: #2f5668;
+      font-weight: 500;
+    }
+    .ad-placeholder small {
+      color: #5e7b8a;
+    }
+    .affiliate-resources {
+      background: #f5fafd;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-top: 24px;
+      border: 1px solid #cfe0ea;
+    }
+    .affiliate-resources h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #0d3f4f;
+    }
+    .affiliate-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      list-style: none;
+    }
+    .affiliate-list li a {
+      color: #1a6b5a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #8bb7aa;
+    }
+    .affiliate-list li a:hover {
+      color: #0b4d3e;
+    }
+    .privacy-note {
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: #edf3f7;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #2b4f5e;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .privacy-note i {
+      font-style: normal;
+      background: #dae6ee;
+      padding: 2px 10px;
+      border-radius: 30px;
+    }
+    .footer-meta {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5f7d8b;
+    }
+    .inline-code {
+      background: #eef4f8;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-family: monospace;
+    }
+    .download-btn {
+      background: #2b6f7a;
+    }
+    .download-btn:hover {
+      background: #1a555f;
+    }
+    @media (max-width: 500px) {
+      h1 { font-size: 1.5rem; }
+      .container { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>
+      🚀 Shopify 商品 CSV 批量 SEO 优化器
+      <small>beta · 免费</small>
+    </h1>
+    <div class="subhead">
+      ⚡ 批量优化标题、描述、标签 · 自动嵌入高转化关键词 · 适配 Shopify / Etsy / Amazon
+    </div>
+  </header>
+
+  <div class="tool-grid">
+    <!-- LEFT: Upload & Optimize -->
+    <section class="card">
+      <h2>📁 上传 CSV <i>Shopify 格式</i></h2>
+      <div class="upload-area" id="dropZone">
+        <div class="upload-icon">📄</div>
+        <div class="upload-label"><strong>点击上传</strong> 或拖放 CSV 文件</div>
+        <div class="sample-csv">支持列: Title, Description, Tags (Handle 可选)</div>
+        <input type="file" id="csvFileInput" accept=".csv">
+      </div>
+
+      <div class="flex-row">
+        <button class="btn" id="optimizeBtn">✨ 批量优化 SEO</button>
+        <button class="btn btn-outline" id="resetBtn">↺ 重置</button>
+      </div>
+
+      <!-- keyword density / stats -->
+      <div class="stats" id="statsPanel">
+        <div class="stat-item">📊 商品数 <strong id="productCount">0</strong></div>
+        <div class="stat-item">🏷️ 关键词插入 <strong id="keywordInsertCount">0</strong></div>
+        <div class="stat-item">📌 标签扩充 <strong id="tagExtendCount">0</strong></div>
+      </div>
+
+      <!-- preview table -->
+      <div class="preview-scroll" id="previewTableWrapper">
+        <table id="previewTable">
+          <thead>
+            <tr><th>Title</th><th>Description (片段)</th><th>Tags</th></tr>
+          </thead>
+          <tbody id="previewBody">
+            <tr><td colspan="3" style="text-align:center; color:#6b8a9a;">等待 CSV 上传 …</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex-row" style="justify-content: flex-end;">
+        <button class="btn download-btn" id="downloadBtn" disabled>⬇ 下载优化后 CSV</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: Keywords / info / ad -->
+    <aside>
+      <div class="card" style="margin-bottom: 20px;">
+        <h2>🔑 目标关键词</h2>
+        <p style="font-size:0.9rem; margin-bottom: 8px;">自动插入以下高转化词 (标题/描述/标签)</p>
+        <div>
+          <span class="keyword-badge">shopify seo</span>
+          <span class="keyword-badge">csv optimizer</span>
+          <span class="keyword-badge">bulk product seo</span>
+          <span class="keyword-badge">etsy seller tool</span>
+          <span class="keyword-badge">amazon listing optimizer</span>
+          <span class="keyword-badge">SEO 优化</span>
+          <span class="keyword-badge">批量商品</span>
+        </div>
+        <div style="margin-top: 12px; font-size:0.85rem; background: #eef6fa; padding: 8px 12px; border-radius: 20px;">
+          💡 优化逻辑：标题前置品牌词+关键词；描述自然嵌入2~3个关键词；标签追加 niche 标签。
+        </div>
+      </div>
+
+      <!-- AD PLACEHOLDER (visible) -->
+      <div class="ad-placeholder">
+        <span>📢 赞助商</span>
+        <small>🔗 <a href="#" style="color:#1a6b5a; text-decoration:none;" onclick="reportEvent('ad_click',{ad:'placeholder'}); return false;">Shopify SEO 专家插件 →</a></small>
+        <small style="color:#5f7d8b;">( 广告位 )</small>
+      </div>
+
+      <!-- Affiliate / resource section -->
+      <div class="affiliate-resources">
+        <h3>📌 推荐资源 · 联盟伙伴</h3>
+        <ul class="affiliate-list">
+          <li><a href="#" onclick="reportEvent('affiliate',{resource:'shopify-app'});">Shopify 官方 SEO 应用</a></li>
+          <li><a href="#" onclick="reportEvent('affiliate',{resource:'csv-template'});">高级 CSV 模板包</a></li>
+          <li><a href="#" onclick="reportEvent('affiliate',{resource:'keyword-tool'});">电商关键词研究工具</a></li>
+          <li><a href="#" onclick="reportEvent('affiliate',{resource:'bulk-edit'});">批量编辑神器</a></li>
+        </ul>
+        <p style="font-size:0.75rem; margin-top: 8px; color:#3b667a;">通过链接购买可能获得佣金，不影响您支付的价格。</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Privacy note + event system -->
+  <div class="privacy-note">
+    <span>🔒 <strong>隐私说明</strong> 事件可能被匿名统计以改进产品。无凭据收集，无追踪。</span>
+    <span><i>reportEvent 就绪</i></span>
+  </div>
+  <div class="footer-meta">
+    ⚙️ 纯前端处理 · 文件不上传服务器 · 数据仅存于您的浏览器
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- Event reporting ----------
+    window.ORGANISM_METRICS_ENDPOINT = window.ORGANISM_METRICS_ENDPOINT || ''; // configure if needed
+    function reportEvent(name, payload) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.trim() !== '') {
+        try {
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: name, payload: payload || {}, ts: Date.now() }),
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) { /* silent */ }
+      }
+    }
+    window.reportEvent = reportEvent;
+
+    // ---------- Core state ----------
+    let rawRows = [];           // array of objects { Title, Description, Tags, Handle? }
+    let optimizedRows = [];    // after optimization
+    let headers = [];
+
+    const fileInput = document.getElementById('csvFileInput');
+    const dropZone = document.getElementById('dropZone');
+    const optimizeBtn = document.getElementById('optimizeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const previewBody = document.getElementById('previewBody');
+    const productCount = document.getElementById('productCount');
+    const keywordInsertCount = document.getElementById('keywordInsertCount');
+    const tagExtendCount = document.getElementById('tagExtendCount');
+
+    // ---------- helpers ----------
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+      if (lines.length === 0) return { headers: [], rows: [] };
+      const h = lines[0].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const vals = lines[i].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+        if (vals.length === 1 && vals[0] === '') continue;
+        const obj = {};
+        h.forEach((header, idx) => {
+          obj[header] = vals[idx] || '';
+        });
+        rows.push(obj);
+      }
+      return { headers: h, rows };
+    }
+
+    function arrayToCSV(rows, headers) {
+      const headerLine = headers.map(h => `"${h}"`).join(',');
+      const lines = [headerLine];
+      rows.forEach(row => {
+        const line = headers.map(h => {
+          let val = (row[h] || '').toString();
+          // escape quotes
+          if (val.includes('"') || val.includes(',')) {
+            val = `"${val.replace(/"/g, '""')}"`;
+          }
+          return val;
+        }).join(',');
+        lines.push(line);
+      });
+      return lines.join('\n');
+    }
+
+    // ---------- render preview ----------
+    function renderPreview(rows, maxRows = 8) {
+      if (!rows || rows.length === 0) {
+        previewBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#6b8a9a;">暂无数据</td></tr>`;
+        return;
+      }
+      let html = '';
+      const show = rows.slice(0, maxRows);
+      show.forEach(r => {
+        const title = (r.Title || '').substring(0, 50);
+        const desc = (r.Description || '').substring(0, 70);
+        const tags = (r.Tags || '').substring(0, 60);
+        html += `<tr><td>${title}</td><td>${desc}</td><td>${tags}</td></tr>`;
+      });
+      if (rows.length > maxRows) {
+        html += `<tr><td colspan="3" style="text-align:center; color:#4f7b8a;">… 还有 ${rows.length - maxRows} 行</td></tr>`;
+      }
+      previewBody.innerHTML = html;
+    }
+
+    // ---------- update stats ----------
+    function updateStats(original, optimized) {
+      const origCount = original.length;
+      productCount.textContent = origCount;
+      if (!optimized || optimized.length === 0) {
+        keywordInsertCount.textContent = '0';
+        tagExtendCount.textContent = '0';
+        return;
+      }
+      let kwInsert = 0;
+      let tagExt = 0;
+      const kwList = ['shopify seo', 'csv optimizer', 'bulk product seo', 'etsy seller tool', 'amazon listing optimizer', 'seo 优化', '批量商品'];
+      optimized.forEach((row, idx) => {
+        const orig = original[idx] || {};
+        // count keyword insertions in title + description (simple)
+        const titleLower = (row.Title || '').toLowerCase();
+        const descLower = (row.Description || '').toLowerCase();
+        kwList.forEach(kw => {
+          if (titleLower.includes(kw) || descLower.includes(kw)) {
+            kwInsert++;
+          }
+        });
+        // tag extension: if Tags length > original tags length
+        const origTags = (orig.Tags || '').split(',').filter(t => t.trim()).length;
+        const newTags = (row.Tags || '').split(',').filter(t => t.trim()).length;
+        if (newTags > origTags) tagExt += (newTags - origTags);
+      });
+      keywordInsertCount.textContent = kwInsert;
+      tagExtendCount.textContent = tagExt;
+    }
+
+    // ---------- SEO optimization core ----------
+    function optimizeRow(row) {
+      const title = row.Title || '';
+      const description = row.Description || '';
+      const tags = row.Tags || '';
+
+      // 1. Title: prepend brand-like keyword if not present
+      let newTitle = title.trim();
+      const titleLower = newTitle.toLowerCase();
+      const primaryKW = 'Shopify SEO';
+      if (!titleLower.includes('shopify') && !titleLower.includes('seo')) {
+        newTitle = `[SEO优化] ${newTitle}`;
+      } else if (!titleLower.includes('bulk') && !titleLower.includes('批量')) {
+        // optionally add bulk context
+        if (newTitle.length < 40) newTitle = `批量 ${newTitle}`;
+      }
+      // ensure keyword "csv optimizer" if title short
+      if (newTitle.length < 30 && !titleLower.includes('csv')) {
+        newTitle = newTitle + ' CSV 优化';
+      }
+
+      // 2. Description: append 2 keywords naturally
+      let newDesc = description.trim();
+      const descLower = newDesc.toLowerCase();
+      const kwInject = ['bulk product seo', 'etsy seller tool', 'amazon listing optimizer', '批量商品优化'];
+      let injected = 0;
+      for (let kw of kwInject) {
+        if (!descLower.includes(kw) && injected < 2) {
+          if (newDesc.length > 10) {
+            newDesc += ` | ${kw}`;
+          } else {
+            newDesc = `${kw} — ` + newDesc;
+          }
+          injected++;
+        }
+      }
+      if (injected === 0 && newDesc.length < 20) {
+        newDesc += ' (Shopify CSV SEO 批量优化)';
+      }
+
+      // 3. Tags: add missing niche tags
+      let tagArr = tags.split(',').map(t => t.trim()).filter(t => t);
+      const neededTags = ['shopify seo', 'csv optimizer', 'bulk product seo', 'etsy seller', 'amazon listing'];
+      neededTags.forEach(nt => {
+        const found = tagArr.some(t => t.toLowerCase().includes(nt.toLowerCase()));
+        if (!found && tagArr.length < 12) {
+          tagArr.push(nt);
+        }
+      });
+      // ensure at least 5 tags
+      if (tagArr.length < 5) {
+        const fallback = ['seo优化', '批量商品', '电商工具'];
+        fallback.forEach(f => {
+          if (!tagArr.some(t => t.toLowerCase().includes(f.toLowerCase()))) {
+            tagArr.push(f);
+          }
+        });
+      }
+      const newTags = tagArr.join(', ');
+
+      return {
+        ...row,
+        Title: newTitle,
+        Description: newDesc,
+        Tags: newTags
+      };
+    }
+
+    function runOptimization() {
+      if (!rawRows || rawRows.length === 0) {
+        alert('请先上传 CSV 文件');
+        return;
+      }
+      // ensure required columns
+      if (!headers.includes('Title') || !headers.includes('Description') || !headers.includes('Tags')) {
+        alert('CSV 必须包含 Title, Description, Tags 列（可含 Handle）');
+        return;
+      }
+      optimizedRows = rawRows.map(row => optimizeRow(row));
+      renderPreview(optimizedRows);
+      updateStats(rawRows, optimizedRows);
+      downloadBtn.disabled = false;
+      reportEvent('optimize', { rowCount: rawRows.length });
+    }
+
+    // ---------- file handling ----------
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        const parsed = parseCSV(text);
+        if (parsed.rows.length === 0) {
+          alert('CSV 为空或格式错误');
+          return;
+        }
+        headers = parsed.headers;
+        rawRows = parsed.rows;
+        optimizedRows = []; // reset
+        renderPreview(rawRows);
+        updateStats(rawRows, []);
+        downloadBtn.disabled = true;
+        reportEvent('file_upload', { rows: rawRows.length });
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', function(e) {
+      if (this.files.length) handleFile(this.files[0]);
+    });
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.background = '#e8f2f8'; });
+    dropZone.addEventListener('dragleave', () => { dropZone.style.background = '#fafdff'; });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.style.background = '#fafdff';
+      if (e.dataTransfer.files.length) {
+        handleFile(e.dataTransfer.files[0]);
+        fileInput.files = e.dataTransfer.files;
+      }
+    });
+
+    // ---------- buttons ----------
+    optimizeBtn.addEventListener('click', runOptimization);
+
+    resetBtn.addEventListener('click', function() {
+      rawRows = [];
+      optimizedRows = [];
+      headers = [];
+      fileInput.value = '';
+      previewBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#6b8a9a;">等待 CSV 上传 …</td></tr>`;
+      productCount.textContent = '0';
+      keywordInsertCount.textContent = '0';
+      tagExtendCount.textContent = '0';
+      downloadBtn.disabled = true;
+      reportEvent('reset', {});
+    });
+
+    downloadBtn.addEventListener('click', function() {
+      if (!optimizedRows || optimizedRows.length === 0) {
+        alert('请先执行优化');
+        return;
+      }
+      const csvContent = arrayToCSV(optimizedRows, headers);
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'shopify_seo_optimized.csv';
+      link.click();
+      URL.revokeObjectURL(link.href);
+      reportEvent('download', { rowCount: optimizedRows.length });
+    });
+
+    // ---------- initial state ----------
+    renderPreview([]);
+    updateStats([], []);
+    downloadBtn.disabled = true;
+
+    // expose for debugging
+    console.log('Shopify CSV SEO Optimizer ready · reportEvent available');
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
